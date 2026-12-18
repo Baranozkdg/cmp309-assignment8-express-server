@@ -79,6 +79,15 @@ app.get('/api/stats', (req, res) => {
   res.json({ requestsServed: requestCount });
 });
 
+// 404 fallback registered after every real route. Express 5 does not accept app.get('*').
+app.use((req, res) => {
+  if (req.path === '/api' || req.path.startsWith('/api/')) {
+    res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  res.status(404).type('text/plain').send('Page not found');
+});
+
 app.listen(PORT, () => {
   console.log(`Study programme server is running at http://localhost:${PORT}`);
 });
