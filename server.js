@@ -48,6 +48,25 @@ app.get('/old-page', (req, res) => {
   res.redirect(302, '/hello');
 });
 
+app.get('/api/courses', (req, res) => {
+  res.json(COURSES);
+});
+
+app.get('/api/status', (req, res) => {
+  res.json({
+    status: 'ok',
+    nodeVersion: process.version,
+    uptimeSeconds: Math.round(process.uptime()),
+  });
+});
+
+app.get('/api/headers', (req, res) => {
+  res.json({
+    'user-agent': req.get('User-Agent') ?? '',
+    accept: req.get('Accept') ?? '',
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Study programme server is running at http://localhost:${PORT}`);
 });
