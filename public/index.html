@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Programme Information Server</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Study Programme Information Server</h1>
+      <p>
+        This small server belongs to the fictional <strong>Computer Science Study Programme</strong>.
+        It introduces our programme, serves this page from the <code>public/</code> folder, logs every
+        request, counts requests since it started, and exposes a few small routes returning text, JSON,
+        errors and a redirect. Use the buttons below to try each route from the browser with the Fetch API.
+      </p>
+    </header>
+
+    <section aria-labelledby="routes-heading">
+      <h2 id="routes-heading">Try the routes</h2>
+      <div class="buttons">
+        <button type="button" data-endpoint="/api/courses" data-method="GET">GET /api/courses</button>
+        <button type="button" data-endpoint="/api/status" data-method="GET">GET /api/status</button>
+        <button type="button" data-endpoint="/api/headers" data-method="GET">GET /api/headers</button>
+        <button type="button" data-endpoint="/api/subscribe" data-method="POST">POST /api/subscribe</button>
+        <button type="button" data-endpoint="/api/admin" data-method="GET">GET /api/admin</button>
+        <button type="button" data-endpoint="/api/stats" data-method="GET">GET /api/stats</button>
+        <button type="button" data-endpoint="/api/does-not-exist" data-method="GET">GET /api/does-not-exist</button>
+        <button type="button" data-endpoint="/hello" data-method="GET">GET /hello</button>
+        <button type="button" data-endpoint="/robots.txt" data-method="GET">GET /robots.txt</button>
+        <button type="button" data-endpoint="/old-page" data-method="GET">GET /old-page (redirect)</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="output-heading">
+      <h2 id="output-heading">Response</h2>
+      <pre id="responseOutput" aria-live="polite">Choose a route above to see the status code and response body.</pre>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
