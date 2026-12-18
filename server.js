@@ -1,0 +1,41 @@
+import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+
+const OWNER_NAME = process.env.OWNER_NAME || 'Baran Ozakdag';
+
+const COURSES = [
+  { id: 1, title: 'Web Programming', credits: 4 },
+  { id: 2, title: 'Database Management Systems', credits: 3 },
+  { id: 3, title: 'Software Engineering', credits: 3 },
+  { id: 4, title: 'Data Structures and Algorithms', credits: 4 },
+];
+
+let requestCount = 0;
+
+function requestLogger(req, res, next) {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  next();
+}
+
+function requestCounter(req, res, next) {
+  requestCount += 1;
+  next();
+}
+
+// Middleware order: logger first so every request is logged, then the counter so that
+// every logged request is counted (static files, API calls and 404s included).
+app.use(requestLogger);
+app.use(requestCounter);
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.listen(PORT, () => {
+  console.log(`Study programme server is running at http://localhost:${PORT}`);
+});
